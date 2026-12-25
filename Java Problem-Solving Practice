@@ -1,0 +1,318 @@
+1 – Number problems
+
+
+public class NumberProblems {
+
+    // 1. Check Even or Odd
+    public static boolean isEven(int number) {
+        return number % 2 == 0;
+    }
+
+  
+    // 2. Find Largest of Three Numbers
+    public static int findLargest(int first, int second, int third) {
+        return Math.max(first, Math.max(second, third));
+    }
+
+    
+    // 3. Reverse a Number
+    public static int reverseNumber(int number) {
+        int reversed = 0;
+
+        while (number != 0) {
+            int digit = number % 10;
+            reversed = reversed * 10 + digit;
+            number /= 10;
+        }
+
+        return reversed;
+    }
+
+    
+   // 4. Check Palindrome Number
+    public static boolean isPalindrome(int number) {
+        if (number < 0) {
+            return false;
+        }
+
+        return number == reverseNumber(number);
+    }
+
+    
+    
+    // 5. Check Prime Number
+    public static boolean isPrime(int number) {
+        if (number < 2) {
+            return false;
+        }
+
+        for (int divisor = 2; divisor <= number / divisor; divisor++) {
+            if (number % divisor == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    
+    // 6. Calculate Factorial
+    public static long factorial(int number) {
+        if (number < 0 || number > 20) {
+            throw new IllegalArgumentException(
+                "Number must be between 0 and 20"
+            );
+        }
+
+        long result = 1;
+
+        for (int i = 2; i <= number; i++) {
+            result *= i;
+        }
+
+        return result;
+    }
+
+   
+    // 7. Generate Fibonacci Series
+    public static long[] fibonacci(int count) {
+        if (count < 0 || count > 92) {
+            throw new IllegalArgumentException(
+                "Count must be between 0 and 92"
+            );
+        }
+
+        long[] sequence = new long[count];
+
+        long first = 0;
+        long second = 1;
+
+        for (int i = 0; i < count; i++) {
+            sequence[i] = first;
+
+            long next = first + second;
+            first = second;
+            second = next;
+        }
+
+        return sequence;
+    }
+
+  
+    // 8. Sum of Digits
+    public static int sumOfDigits(int number) {
+        long remaining = Math.abs((long) number);
+        int sum = 0;
+
+        while (remaining > 0) {
+            sum += (int) (remaining % 10);
+            remaining /= 10;
+        }
+
+        return sum;
+    }
+
+  
+    // 9. Check Armstrong Number
+    public static boolean isArmstrong(int number) {
+        if (number < 0) {
+            return false;
+        }
+
+        int digitCount = String.valueOf(number).length();
+        int remaining = number;
+        long sum = 0;
+
+        do {
+            int digit = remaining % 10;
+            sum += (long) Math.pow(digit, digitCount);
+            remaining /= 10;
+        } while (remaining > 0);
+
+        return sum == number;
+    }
+
+   
+    // 10. Print Multiplication Table
+    public static void printTable(int number) {
+        for (int multiplier = 1; multiplier <= 10; multiplier++) {
+            System.out.printf(
+                "%d x %d = %d%n",
+                number,
+                multiplier,
+                number * multiplier
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Even: " + isEven(17));
+        System.out.println("Largest: " + findLargest(25, 45, 30));
+        System.out.println("Reverse: " + reverseNumber(12345));
+        System.out.println("Palindrome: " + isPalindrome(121));
+        System.out.println("Prime: " + isPrime(17));
+        System.out.println("Factorial: " + factorial(5));
+
+        System.out.println(
+            "Fibonacci: " +
+            java.util.Arrays.toString(fibonacci(10))
+        );
+
+        System.out.println("Digit Sum: " + sumOfDigits(12345));
+        System.out.println("Armstrong: " + isArmstrong(153));
+
+        printTable(7);
+    }
+}
+
+## output ##
+
+Even: false
+Largest: 45
+Reverse: 54321
+Palindrome: true
+Prime: true
+Factorial: 120
+Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+Digit Sum: 15
+Armstrong: true
+7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70
+
+2 - Array problems
+
+
+import java.util.Arrays;
+
+public class ArrayProblems {
+
+    // 11. Find Largest Element
+    public static int findMaximum(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array cannot be empty");
+        }
+
+        int maximum = numbers[0];
+
+        for (int number : numbers) {
+            maximum = Math.max(maximum, number);
+        }
+
+        return maximum;
+    }
+
+    // 12. Find Smallest Element
+    public static int findMinimum(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array cannot be empty");
+        }
+
+        int minimum = numbers[0];
+
+        for (int number : numbers) {
+            minimum = Math.min(minimum, number);
+        }
+
+        return minimum;
+    }
+
+    // 13. Sum of Array Elements
+    public static long sumArray(int[] numbers) {
+        long sum = 0;
+
+        for (int number : numbers) {
+            sum += number;
+        }
+
+        return sum;
+    }
+
+    // 14. Reverse Array
+    public static void reverseArray(int[] numbers) {
+        int left = 0;
+        int right = numbers.length - 1;
+
+        while (left < right) {
+            int temporary = numbers[left];
+
+            numbers[left] = numbers[right];
+            numbers[right] = temporary;
+
+            left++;
+            right--;
+        }
+    }
+
+    // 15. Find Second Largest Distinct Element
+    public static int findSecondLargest(int[] numbers) {
+        if (numbers == null || numbers.length < 2) {
+            throw new IllegalArgumentException(
+                "At least two distinct elements are required"
+            );
+        }
+
+        int largest = 0;
+        int secondLargest = 0;
+
+        boolean hasLargest = false;
+        boolean hasSecondLargest = false;
+
+        for (int number : numbers) {
+
+            if (!hasLargest || number > largest) {
+                if (hasLargest) {
+                    secondLargest = largest;
+                    hasSecondLargest = true;
+                }
+
+                largest = number;
+                hasLargest = true;
+
+            } else if (number != largest &&
+                       (!hasSecondLargest || number > secondLargest)) {
+
+                secondLargest = number;
+                hasSecondLargest = true;
+            }
+        }
+
+        if (!hasSecondLargest) {
+            throw new IllegalArgumentException(
+                "No second largest distinct element exists"
+            );
+        }
+
+        return secondLargest;
+    }
+
+    public static void main(String[] args) {
+
+        int[] numbers = {10, 45, 23, 89, 12};
+
+        System.out.println("Maximum: " + findMaximum(numbers));
+        System.out.println("Minimum: " + findMinimum(numbers));
+        System.out.println("Sum: " + sumArray(numbers));
+
+        reverseArray(numbers);
+
+        System.out.println(
+            "Reversed: " + Arrays.toString(numbers)
+        );
+
+        System.out.println(
+            "Second Largest: " +
+            findSecondLargest(new int[]{10, 25, 45, 89, 67})
+        );
+    }
+}
+
+## Output ##
+
+Maximum: 89
+Minimum: 10
+Sum: 179
+Reversed: [12, 89, 23, 45, 10]
+Second Largest: 67
